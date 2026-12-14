@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vintage Radio</title>
+<meta name="claude:search" content="A 1950s tabletop wooden radio music player. Press the pushbuttons to play, skip or go back through shuffled tracks, and turn the analog volume knob. Amber glowing dial with tuning needle, woven speaker grille, static between stations. Similar to a retro jukebox or lofi radio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Special+Elite&family=Monoton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --room: #1a0f08; --wood: #6b3a1e; --wood-dark: #3f200e; --bakelite: #2a1710;
+    --amber: #ffb347; --amber-dim: #5a3410; --brass: #c9a24b; --cream: #efe0bd;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: end center; position: relative;
+    padding: 16px 16px calc(var(--table) - 12px); /* radio rests on the table top */
+    background: /* wallpaper: warm lamp glow behind the radio, diagonal pink stripes, purple wall */
+      radial-gradient(ellipse at 50% 60%, rgba(255,170,80,.30), transparent 55%),
+      repeating-linear-gradient(135deg, transparent 0 38px, rgba(255,62,165,.08) 38px 40px),
+      linear-gradient(#2a1450, #1b0b36);
+    overflow-x: hidden;
+    font-family: "Special Elite", Georgia, serif; color: var(--cream);
+  }
+  /* ---------- 1980s bedroom: the radio sits on a lacquered table in front of a wallpapered wall ---------- */
+  :root { --table: clamp(110px, 20vh, 190px); } /* height of the table; props below sit on its top edge */
+  .room { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .window { position: absolute; left: 5%; top: 7%; width: clamp(100px, 17vw, 230px);
+    box-shadow: 0 8px 0 #4a2a14, 0 0 40px rgba(255,79,160,.35); }
+  .neon { position: absolute; right: 6%; top: 9%; font: 400 clamp(24px, 5vw, 58px)/1 Monoton, cursive;
+    color: #ffd0ec; text-shadow: 0 0 6px #ff3ea5, 0 0 18px #ff3ea5, 0 0 40px #ff3ea5; animation: flicker 5s infinite; }
+  @keyframes flicker { 0%,19%,21%,62%,64%,100% { opacity: 1; } 20%,63% { opacity: .5; } }
+  .poster { position: absolute; border: 5px solid #120622; box-shadow: 0 6px 14px rgba(0,0,0,.5); aspect-ratio: 3/4; }
+  .p1 { right: 7%; top: 36%; width: clamp(60px, 9vw, 120px);
+    background: linear-gradient(#1b0b4a 45%, #ff3ea5 45% 60%, #ffe45e 60% 68%, #00e5ff 68%); }
+  .p2 { left: 27%; top: 5%; width: clamp(50px, 7vw, 90px); background: linear-gradient(135deg, #ff3ea5 50%, #00e5ff 50%); }
+  .tape { position: absolute; width: clamp(70px, 9vw, 110px); aspect-ratio: 1.6; border: 2px solid #111; border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.6);
+    background: radial-gradient(circle at 30% 50%, #eee 0 7%, #222 8% 13%, transparent 14%),
+                radial-gradient(circle at 70% 50%, #eee 0 7%, #222 8% 13%, transparent 14%),
+                linear-gradient(#222 0 18%, #f2e6c9 18% 78%, #222 78%); }
+  .c1 { left: 5%; bottom: calc(var(--table) - 10px); transform: rotate(-8deg); }
+  .c2 { left: 14%; bottom: calc(var(--table) - 18px); transform: rotate(5deg); }
+  .lamp { position: absolute; right: 8%; bottom: calc(var(--table) - 12px); width: 34px; height: 120px; } /* lava lamp */
+  .lamp::before { content: ""; position: absolute; left: 2px; right: 2px; top: 0; bottom: 22px; border-radius: 45% 45% 10px 10px / 30% 30% 10px 10px;
+    background: linear-gradient(#ff3ea5, #7a1fff); box-shadow: 0 0 30px #ff3ea5; }
+  .lamp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(#555, #111);
+    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%); }
+  .lamp b { position: absolute; left: 8px; width: 16px; height: 16px; border-radius: 50%; background: #ffe45e; animation: rise 7s ease-in-out infinite alternate; }
+  .lamp b + b { left: 15px; width: 11px; height: 11px; animation-duration: 9s; animation-direction: alternate-reverse; }
+  @keyframes rise { from { bottom: 30px; } to { bottom: 85px; } }
+  .table { position: absolute; left: 0; right: 0; bottom: 0; height: var(--table);
+    background: linear-gradient(#6b46a0, #2b1648 42px, #120622 42px); box-shadow: 0 -10px 40px rgba(255,62,165,.25); }
+  .table::after { content: ""; position: absolute; left: 0; right: 0; top: 42px; height: 3px; background: #00e5ff; box-shadow: 0 0 12px #00e5ff; }
+  @media (max-width: 720px) { .p1, .p2, .c2 { display: none; } .window { width: 90px; } .neon { font-size: 22px; right: 4%; top: 5%; }
+    .lamp { right: 3%; transform: scale(.7); transform-origin: bottom; } .c1 { left: 3%; width: 64px; } }
+  @media (prefers-reduced-motion: reduce) { .neon, .lamp b { animation: none; } }
+  /* SVG icons for the pushbuttons (emoji glyphs rendered as empty boxes on some devices) */
+  .btn svg { width: 24px; height: 24px; fill: currentColor; display: block; margin: auto; }
+
+  /* ---------- Radio cabinet ---------- */
+  .radio {
+    position: relative; z-index: 1;
+    width: min(640px, 100%); padding: 22px; border-radius: 28px 28px 18px 18px;
+    background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,.12) 0 2px, transparent 2px 7px),
+      linear-gradient(180deg, #7d4524, var(--wood) 40%, var(--wood-dark));
+    box-shadow: inset 0 2px 3px rgba(255,220,160,.35), inset 0 -6px 14px rgba(0,0,0,.5),
+                0 30px 60px rgba(0,0,0,.7), 0 0 70px rgba(255,62,165,.35), 0 0 0 2px rgba(0,238,255,.25);
+  }
+  .brand { text-align: center; font-family: "Playfair Display", serif; letter-spacing: .25em;
+    color: var(--brass); font-size: 14px; margin: 0 0 12px; text-shadow: 0 1px 0 #000; }
+  /* ---------- Glowing dial ---------- */
+  .dial {
+    position: relative; height: 130px; border-radius: 12px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 120%, #ffcf7a, var(--amber) 35%, #a45f16 100%);
+    box-shadow: inset 0 0 25px rgba(60,20,0,.8), inset 0 0 4px #000, 0 0 0 5px var(--bakelite), 0 0 0 7px var(--brass);
+    opacity: .55; transition: opacity .6s, filter .6s;
+  }
+  .radio.on .dial { opacity: 1; filter: drop-shadow(0 0 18px rgba(255,170,60,.45)); }
+  .scale { position: absolute; left: 4%; right: 4%; top: 12px; height: 22px;
+    background: repeating-linear-gradient(90deg, #4a2a08 0 1px, transparent 1px 22px);
+    -webkit-mask: linear-gradient(#000 0 100%); }
+  .nums { position: absolute; left: 4%; right: 4%; top: 36px; display: flex; justify-content: space-between;
+    font-size: 11px; color: #4a2a08; }
+  .needle { position: absolute; top: 4px; bottom: 4px; width: 2px; left: 10%; background: #b3200f;
+    box-shadow: 0 0 6px rgba(255,60,20,.8); transition: left 1.2s cubic-bezier(.5,0,.2,1); }
+  .readout { position: absolute; left: 6%; right: 6%; bottom: 30px; text-align: center; color: #2e1804; }
+  .title { font-size: clamp(15px, 3.6vw, 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .artist { font-size: 12px; opacity: .75; }
+  #viz { position: absolute; left: 4%; right: 4%; bottom: 4px; width: 92%; height: 22px; }
+  /* ---------- Woven speaker grille ---------- */
+  .grille {
+    margin: 18px 0; height: 150px; border-radius: 10px;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.45) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(45deg, rgba(255,230,170,.08) 0 2px, transparent 2px 5px),
+      linear-gradient(#b89a62, #8a6f3e);
+    box-shadow: inset 0 4px 14px rgba(0,0,0,.7), 0 0 0 4px var(--bakelite), 0 0 0 5px var(--brass);
+  }
+  /* Small framed window in the grille for the YouTube player (shown only while a YouTube track plays) */
+  .grille { display: grid; place-items: center; }
+  .screen { display: none; width: 200px; height: 113px; border: 3px solid #120622; border-radius: 6px; overflow: hidden;
+    background: #000; box-shadow: 0 0 14px rgba(255,170,60,.45), 0 3px 10px rgba(0,0,0,.7); }
+  .screen.show { display: block; }
+  .screen iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ---------- Controls ---------- */
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .buttons { display: flex; gap: 12px; }
+  .btn {
+    width: 66px; height: 54px; border: 0; border-radius: 8px; cursor: pointer; color: #2a1710;
+    font-size: 20px; font-family: inherit;
+    background: linear-gradient(#f6ead0, #cdb98a 70%, #b49e6e);
+    box-shadow: 0 6px 0 #6e5a32, 0 9px 10px rgba(0,0,0,.6), inset 0 1px 0 #fff8;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active, .btn.down { transform: translateY(5px); box-shadow: 0 1px 0 #6e5a32, 0 2px 4px rgba(0,0,0,.6), inset 0 1px 0 #fff8; }
+  .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  /* ---------- Volume fader ---------- */
+  .fader { flex: 1; min-width: 200px; max-width: 280px; }
+  .fader .label { display: flex; justify-content: space-between; font-size: 11px; color: var(--brass); margin-bottom: 2px; }
+  .ticks { height: 10px; margin: 0 10px;
+    background: repeating-linear-gradient(90deg, var(--cream) 0 1px, transparent 1px calc(10% - .1px)); opacity: .7; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px;
+    background: linear-gradient(#0c0502, #3a1f10); box-shadow: inset 0 1px 3px #000, 0 1px 0 #ffffff22; }
+  input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #1a0b05; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 28px; margin-top: -10px; border-radius: 4px;
+    background: linear-gradient(90deg, #8a8a8a, #f2f2f2 45%, #777); border: 1px solid #333;
+    box-shadow: 0 3px 6px rgba(0,0,0,.7), inset 0 0 0 4px #2a1710, inset 0 0 0 5px #bbb; }
+  input[type=range]::-moz-range-thumb { width: 20px; height: 26px; border-radius: 4px; border: 1px solid #333;
+    background: linear-gradient(90deg, #8a8a8a, #f2f2f2 45%, #777); }
+  input[type=range]:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .radio { padding: 14px; } .grille { height: 130px; }
+    .controls { justify-content: center; } .btn { width: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .needle { transition: none; } }
+</style>
+</head>
+<body>
+<!-- Decorative 80s room: night-city window, neon sign, posters, cassettes, lava lamp, table -->
+<div class="room" aria-hidden="true">
+  <svg class="window" viewBox="0 0 120 150">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14003a"/><stop offset=".7" stop-color="#ff4fa0"/><stop offset="1" stop-color="#ffb36b"/></linearGradient></defs>
+    <rect width="120" height="150" fill="url(#sk)"/><circle cx="85" cy="42" r="13" fill="#ffe45e"/>
+    <path fill="#0d0221" d="M0 150V95h14V75h16v30h10V80h18v25h12V60h16v45h14V90h20v60z"/>
+    <g fill="#ffe45e" opacity=".85"><rect x="4" y="102" width="3" height="3"/><rect x="20" y="84" width="3" height="3"/><rect x="50" y="90" width="3" height="3"/><rect x="76" y="70" width="3" height="3"/><rect x="90" y="98" width="3" height="3"/><rect x="108" y="100" width="3" height="3"/></g>
+    <path d="M60 0v150M0 75h120" stroke="#2a1008" stroke-width="5"/><rect width="120" height="150" fill="none" stroke="#2a1008" stroke-width="8"/>
+  </svg>
+  <div class="neon">ON AIR</div>
+  <div class="poster p1"></div><div class="poster p2"></div>
+  <div class="tape c1"></div><div class="tape c2"></div>
+  <div class="lamp"><b></b><b></b></div>
+  <div class="table"></div>
+</div>
+
+<main class="radio" id="radio">
+  <h1 class="brand">STARLIGHT · MODEL 52</h1>
+
+  <section class="dial" aria-live="polite">
+    <div class="scale"></div>
+    <div class="nums"><span>54</span><span>70</span><span>90</span><span>110</span><span>140</span><span>160</span></div>
+    <div class="needle" id="needle"></div>
+    <div class="readout">
+      <div class="title" id="title">Press play to tune in</div>
+      <div class="artist" id="artist">Off air</div>
+    </div>
+    <canvas id="viz" width="400" height="22"></canvas>
+  </section>
+
+  <div class="grille"><div class="screen" id="screen"><div id="ytplayer"></div></div></div>
+
+  <div class="controls">
+    <div class="buttons">
+      <button class="btn" id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button class="btn" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <button class="btn" id="next" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+    </div>
+    <div class="fader">
+      <div class="label"><span>VOLUME</span><span id="pct">70%</span></div>
+      <input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume">
+      <div class="ticks"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   TRACK LIST — swap in your own MP3 links here.
+   Each entry: { title, artist, url }   or, for a YouTube embed,   { title, artist, yt: "https://youtu.be/VIDEO_ID" }
+   (yt accepts any YouTube link or the bare 11-character id; nothing is downloaded or hosted here)
+   (Links must allow cross-origin audio playback.)
+   ============================================================ */
+const LIBRARY = [
+  { title: "Evening Drive",  artist: "SoundHelix",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+  { title: "Velvet Lounge",  artist: "SoundHelix",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+  { title: "Rainy Window",   artist: "SoundHelix",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+  { title: "Midnight Dial",  artist: "SoundHelix",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" },
+  { title: "Corner Café",    artist: "SoundHelix",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
+  { title: "Slow Sunday",    artist: "SoundHelix",  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" },
+  { title: "Your YouTube pick", artist: "Edit title & artist", yt: "E8ytXrzkTNs" },
+
+  /* ---- 80s & 90s Hindi favourites (my own pick, not an official chart) ----
+     Titles are filled in, audio links are blank. Paste a direct MP3 link you have
+     the right to use into each url: "" and the song joins the shuffle.
+     Entries with an empty url are skipped automatically. */
+  { title: "Tujhe Dekha To Ye Jaana Sanam", artist: "Kumar Sanu, Lata Mangeshkar", url: "" },
+  { title: "Papa Kehte Hain",               artist: "Udit Narayan",                url: "" },
+  { title: "Ek Do Teen",                    artist: "Alka Yagnik",                 url: "" },
+  { title: "Chaiyya Chaiyya",               artist: "Sukhwinder Singh, Sapna Awasthi", url: "" },
+  { title: "Aap Jaisa Koi",                 artist: "Nazia Hassan",                url: "" },
+  { title: "Dhak Dhak Karne Laga",          artist: "Udit Narayan, Anuradha Paudwal", url: "" },
+  { title: "Mera Dil Bhi Kitna Pagal Hai",  artist: "Kumar Sanu, Alka Yagnik",     url: "" },
+  { title: "Pehla Nasha",                   artist: "Udit Narayan, Sadhana Sargam", url: "" },
+  { title: "Kuch Kuch Hota Hai",            artist: "Udit Narayan, Alka Yagnik",   url: "" },
+  { title: "Ae Mere Humsafar",              artist: "Udit Narayan, Alka Yagnik",   url: "" },
+  { title: "Chura Ke Dil Mera",             artist: "Kumar Sanu, Alka Yagnik",     url: "" },
+  { title: "Tip Tip Barsa Pani",            artist: "Udit Narayan, Alka Yagnik",   url: "" },
+  { title: "Dil Hai Ke Manta Nahin",        artist: "Kumar Sanu, Anuradha Paudwal", url: "" },
+  { title: "Pardesi Pardesi",               artist: "Udit Narayan, Alka Yagnik",   url: "" },
+  { title: "Mere Khwabon Mein",             artist: "Lata Mangeshkar",             url: "" },
+  { title: "Ek Ladki Ko Dekha",             artist: "Kumar Sanu",                  url: "" },
+  { title: "Dil To Pagal Hai",              artist: "Lata Mangeshkar, Udit Narayan", url: "" },
+  { title: "Mujhe Neend Na Aaye",           artist: "Udit Narayan, Anuradha Paudwal", url: "" },
+  { title: "Tu Cheez Badi Hai Mast Mast",   artist: "Udit Narayan, Kavita Krishnamurthy", url: "" },
+  { title: "Kehna Hi Kya",                  artist: "K. S. Chithra",               url: "" }
+];
+const TRACKS = LIBRARY.filter(t => t.url || t.yt); // the player only uses entries that have a url or a yt link
+//
+
+const $ = id => document.getElementById(id);
+const audio = new Audio();
+audio.preload = "auto";
+audio.volume = 0.7;
+
+let history = [];      // indices played this session
+let pos = -1;          // position within history
+let played = new Set(); // indices already played in the current shuffle cycle
+let failures = 0;
+
+/* ---------- Shuffle: random track not yet played this cycle ---------- */
+function pickRandom() {
+  if (played.size >= TRACKS.length) played.clear();
+  const pool = TRACKS.map((_, i) => i).filter(i => !played.has(i) && i !== history[pos]);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+/* ---------- Web Audio: static burst + visualizer ---------- */
+let ctx, analyser, noiseBuf;
+function initAudioCtx() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  analyser = ctx.createAnalyser(); analyser.fftSize = 64;
+  // Short buffer of white noise, with random pops for a vinyl feel
+  noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.002 ? 1 : 0.35);
+}
+function staticBurst() {
+  if (!ctx) return;
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+  const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 2200; filter.Q.value = 0.6;
+  const g = ctx.createGain();
+  const level = 0.25 * audio.volume + 0.02;
+  g.gain.setValueAtTime(level, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+  src.connect(filter).connect(g).connect(ctx.destination);
+  src.start();
+}
+
+/* ---------- Playback ---------- */
+function loadTrack(i, record) {
+  const t = TRACKS[i];
+  played.add(i);
+  if (record) { history = history.slice(0, pos + 1); history.push(i); pos = history.length - 1; }
+  $("title").textContent = t.title;
+  $("artist").textContent = t.artist;
+  $("needle").style.left = (8 + (i / Math.max(1, TRACKS.length - 1)) * 80 + Math.random() * 3) + "%";
+  staticBurst();
+  if (t.yt) playYT(t);
+  else { stopYT(); audio.src = t.url; audio.play().catch(() => {}); }
+}
+function togglePlay() {
+  initAudioCtx(); if (ctx.state === "suspended") ctx.resume();
+  if (pos < 0) { loadTrack(pickRandom(), true); return; }   // first press: random track
+  if (TRACKS[history[pos]].yt) ytCmd(ytPlaying ? "pauseVideo" : "playVideo");
+  else audio.paused ? audio.play().catch(() => {}) : audio.pause();
+}
+function next() {
+  initAudioCtx(); if (ctx.state === "suspended") ctx.resume();
+  if (pos < history.length - 1) { pos++; loadTrack(history[pos], false); } // re-walk forward history
+  else loadTrack(pickRandom(), true);
+}
+function prev() {
+  initAudioCtx(); if (ctx.state === "suspended") ctx.resume();
+  if (pos > 0) { pos--; loadTrack(history[pos], false); }
+  else if (pos === 0) { audio.currentTime = 0; staticBurst(); }
+}
+
+/* ---------- YouTube support: the official YouTube IFrame Player API ----------
+   YouTube requires its player to stay visible, so it appears as a small screen in the speaker grille. */
+const screen = $("screen");
+let ytPlayer = null, ytReady = false, ytWant = null, ytPlaying = false, ytBroken = false, ytLoading = false, ytAfterApi = null;
+const ytId = s => (String(s).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [, s])[1];
+function ytCmd(func, args) {   // call a YT.Player method (play, pause, volume...) if the player exists
+  if (ytPlayer && ytReady && ytPlayer[func]) ytPlayer[func](...(args || []));
+}
+function loadYTApi(cb) {   // loads https://www.youtube.com/iframe_api once, then runs cb
+  if (window.YT && YT.Player) return cb();
+  ytAfterApi = cb;                                   // the latest request wins
+  if (ytLoading) return;
+  ytLoading = true;
+  window.onYouTubeIframeAPIReady = () => ytAfterApi && ytAfterApi();
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api"; s.onerror = apiFailed;
+  document.head.appendChild(s);
+  setTimeout(() => { if (!(window.YT && YT.Player)) apiFailed(); }, 6000);
+}
+function apiFailed() { if (ytBroken) return; ytBroken = true; ytFail(); }   // script blocked by the host page
+function ytFail() {   // blocked or unplayable video: say why, then move on to the next station
+  $("title").textContent = "YouTube unavailable"; $("artist").textContent = "Host this page on your own site";
+  stopYT();
+  if (++failures < TRACKS.length) setTimeout(next, 1500);
+}
+function playYT(t) {
+  audio.pause(); ytPlaying = false;
+  if (ytBroken) return ytFail();
+  const id = ytWant = ytId(t.yt);
+  screen.classList.add("show");
+  loadYTApi(() => {
+    if (ytWant !== id) return;                       // listener skipped away while the API was loading
+    if (ytPlayer) { if (ytReady) ytPlayer.loadVideoById(id); return; }
+    ytPlayer = new YT.Player("ytplayer", {
+      width: "100%", height: "100%",
+      playerVars: { controls: 0, rel: 0, playsinline: 1 },
+      events: {
+        onReady: e => { ytReady = true; e.target.setVolume(+$("vol").value); if (ytWant) e.target.loadVideoById(ytWant); },
+        onStateChange: e => { if (e.data === 1) setUI(true); else if (e.data === 2) setUI(false); else if (e.data === 0) next(); },
+        onError: ytFail                                // e.g. the uploader disabled embedding
+      }
+    });
+  });
+}
+function stopYT() { screen.classList.remove("show"); ytWant = null; ytPlaying = false; if (ytPlayer && ytReady) ytPlayer.stopVideo(); }
+function setUI(on) {   // keeps the radio glow and the play/pause icon in sync for both audio sources
+  $("radio").classList.toggle("on", on);
+  playBtn.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+  playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
+  ytPlaying = on && !!ytWant;
+  if (on) failures = 0;
+}
+
+/* ---------- UI state ---------- */
+const playBtn = $("play");
+const ICON_PLAY  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+audio.addEventListener("play",  () => setUI(true));
+audio.addEventListener("pause", () => setUI(false));
+audio.addEventListener("ended", next);
+audio.addEventListener("error", () => {
+  // Skip unreachable stations; give up if every one fails
+  if (++failures >= TRACKS.length) { $("title").textContent = "No signal"; $("artist").textContent = "Check your MP3 links"; return; }
+  next();
+});
+
+$("play").onclick = togglePlay; $("next").onclick = next; $("prev").onclick = prev;
+$("vol").addEventListener("input", e => { audio.volume = e.target.value / 100; ytCmd("setVolume", [+e.target.value]); $("pct").textContent = e.target.value + "%"; });
+
+// Tactile press feedback for keyboard (Space/Enter) too
+document.querySelectorAll(".btn").forEach(b => {
+  b.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") b.classList.add("down"); });
+  b.addEventListener("keyup", () => b.classList.remove("down"));
+});
+
+/* ---------- Dial visualizer ----------
+   Real frequency data would require CORS-enabled audio; if the source doesn't allow it,
+   we fall back to a gentle simulated flutter so the dial still feels alive. */
+const cv = $("viz"), c2 = cv.getContext("2d");
+let t = 0;
+(function draw() {
+  requestAnimationFrame(draw);
+  c2.clearRect(0, 0, cv.width, cv.height);
+  if (!(ytWant ? ytPlaying : !audio.paused)) return;
+  t += 0.15;
+  c2.fillStyle = "rgba(60,25,2,.75)";
+  const n = 40;
+  for (let i = 0; i < n; i++) {
+    const h = 3 + (Math.sin(t + i * 0.7) * 0.5 + 0.5) * (Math.sin(t * 0.6 + i * 0.3) * 0.5 + 0.5) * 17 * (0.4 + audio.volume * 0.6);
+    c2.fillRect(i * (cv.width / n) + 2, cv.height - h, cv.width / n - 5, h);
+  }
+})();
+</script>
+</body>
+</html>
