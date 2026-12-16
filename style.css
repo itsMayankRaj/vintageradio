@@ -1,0 +1,73 @@
+/* ---------- Scene ----------
+   The painted room is one image that always covers the screen.
+     --W / --H : size of the picture after "cover" scaling
+     --u       : one pixel of the original 1280x720 picture
+   Every control is placed in original-picture pixels with style="--x --y --w --h", so it stays glued to
+   the painted radio at any screen size. On screens that are not 16:9 the picture is cropped around the radio. */
+:root { --W: max(100vw, calc(100dvh * 16 / 9)); --H: max(100dvh, calc(100vw * 9 / 16)); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #3b5a55; }
+.stage {
+  position: fixed; width: var(--W); height: var(--H); --u: calc(var(--W) / 1280); --v: 70; --p: 0; /* --v = volume 0-100, --p = song position 0-1 */
+  left: calc((100vw - var(--W)) / 2); top: calc((100dvh - var(--H)) * .7);
+  background: url("background.jpg") 0 0 / 100% 100% no-repeat;
+  font-family: "Special Elite", Georgia, serif;
+}
+.hs { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y));
+      width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+
+/* Warm glow over the painted dial while music plays */
+.glow { border-radius: calc(var(--u) * 8); opacity: 0; transition: opacity .6s; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255,214,120,.65), rgba(255,170,60,.25) 60%, transparent 85%); }
+.glow.on { opacity: 1; }
+
+/* Song title and artist, written over the (cleaned) painted dial */
+.readout { display: flex; flex-direction: column; justify-content: center; text-align: center; color: #3a2410; pointer-events: none; }
+.title  { font-size: calc(var(--u) * 13.5); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.artist { font-size: calc(var(--u) * 9);    line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .8; }
+
+/* 3D pushbuttons drawn by the page (the painted ones were removed from the picture) */
+.btn { display: grid; place-items: center; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  border: calc(var(--u) * 1) solid #3a2410; border-radius: calc(var(--u) * 5);
+  background: linear-gradient(#f9efd4, #e2d1a6 55%, #c4b07f);
+  box-shadow: 0 calc(var(--u) * 3) 0 #6e5a32, 0 calc(var(--u) * 5) calc(var(--u) * 5) rgba(0,0,0,.55), inset 0 calc(var(--u) * 1) 0 rgba(255,255,255,.75);
+  transition: transform .07s, box-shadow .07s, background .07s; }
+.btn::after { content: ""; position: absolute; inset: calc(var(--u) * -5); } /* larger touch target */
+.btn:active, .btn.down { transform: translateY(calc(var(--u) * 2.5));
+  background: linear-gradient(#e6d7ae, #cdb98a 60%, #b39e6d);
+  box-shadow: 0 calc(var(--u) * .5) 0 #6e5a32, 0 calc(var(--u) * 1.5) calc(var(--u) * 2) rgba(0,0,0,.5), inset 0 calc(var(--u) * 1) calc(var(--u) * 2) rgba(0,0,0,.25); }
+.btn:focus-visible { outline: 2px solid #ffb347; outline-offset: 3px; }
+.btn svg { height: calc(var(--u) * 12); width: auto; fill: #2b1a0e; pointer-events: none; }
+
+/* Sliders: invisible range inputs sit over the painted tracks; our own knobs follow --v (volume) and --p (position) */
+.slider { margin: 0; opacity: 0; cursor: pointer; background: transparent; touch-action: none; -webkit-appearance: none; appearance: none; }
+#vol::-webkit-slider-thumb  { -webkit-appearance: none; width: calc(var(--u) * 8);  height: calc(var(--u) * 26); }
+#vol::-moz-range-thumb      { width: calc(var(--u) * 8);  height: calc(var(--u) * 26); border: 0; }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; width: calc(var(--u) * 10); height: calc(var(--u) * 17); }
+#seek::-moz-range-thumb     { width: calc(var(--u) * 10); height: calc(var(--u) * 17); border: 0; }
+.knob { position: absolute; pointer-events: none; border-radius: calc(var(--u) * 1.5); border: calc(var(--u) * 1) solid #2a1a10;
+  background: linear-gradient(90deg, #d9c9a0, #f1e6c6 50%, #cdbb8f); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 3) rgba(0,0,0,.5); }
+#vknob { left: calc(var(--u) * (599 + 0.73 * var(--v))); top: calc(var(--u) * 577); width: calc(var(--u) * 8); height: calc(var(--u) * 20); }
+#sknob { left: calc(var(--u) * (497 + 275 * var(--p))); top: calc(var(--u) * 484); width: calc(var(--u) * 10); height: calc(var(--u) * 15); }
+.groove { position: absolute; left: calc(var(--u) * 497); top: calc(var(--u) * 488); width: calc(var(--u) * 285); height: calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 3); background: #1b0d06; pointer-events: none;
+  box-shadow: inset 0 calc(var(--u) * 1) calc(var(--u) * 2) #000, 0 calc(var(--u) * 1) 0 rgba(255,220,170,.25); }
+.groove i { display: block; height: 100%; width: calc(var(--u) * (5 + 275 * var(--p))); border-radius: inherit; background: linear-gradient(#ffb347, #d9822b); }
+.time { font-size: calc(var(--u) * 8); line-height: calc(var(--u) * 9); color: #f1e2c0; text-shadow: 0 1px 1px #000; pointer-events: none; white-space: nowrap; }
+.time.right { text-align: right; }
+
+/* Tuning needle over the dial: sweeps to a new "station" on every track change, drifts slightly while music plays */
+.needle { position: absolute; --n: .81; left: calc(var(--u) * (509 + 258 * var(--n))); top: calc(var(--u) * 415);
+  width: calc(var(--u) * 2); height: calc(var(--u) * 56); pointer-events: none; transition: left .3s cubic-bezier(.4, 0, .2, 1); }
+.needle i { display: block; width: 100%; height: 100%; border-radius: 1px; background: linear-gradient(#e2381c, #a82010);
+  box-shadow: 0 0 calc(var(--u) * 3) rgba(255,60,20,.8); }
+.glow.on ~ .needle i { animation: drift 2.6s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(calc(var(--u) * -.9)); } to { transform: translateX(calc(var(--u) * .9)); } }
+@media (prefers-reduced-motion: reduce) { .needle { transition: none; } .glow.on ~ .needle i { animation: none; } }
+
+/* YouTube player: small framed picture at the top of the screen, it holds the YouTube player.
+   YouTube requires its player to stay visible, so it is not hidden. */
+.screen { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+  width: min(216px, 62vw); aspect-ratio: 16 / 9; border: 6px solid #5c3216; border-radius: 3px; overflow: hidden;
+  background: #000; box-shadow: 0 8px 18px rgba(0,0,0,.5); }
+.screen iframe { width: 100%; height: 100%; border: 0; }

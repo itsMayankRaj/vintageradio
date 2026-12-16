@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vintage Radio</title>
+<meta name="claude:search" content="A cozy 1990s den with a wooden vintage radio on a table. Press the radio's own buttons to play, skip or go back through a shuffled YouTube playlist, drag the song position slider and slide the volume control. The dial shows the song title and artist and glows while playing. Similar to a lofi radio or cozy room music player.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- Files: index.html (page), style.css (look + control positions), script.js (player, playlist link at the top),
+     background.jpg (the room picture, 1280x720; the controls are positioned over it, so keep its size). -->
+<body>
+<div class="stage" id="stage">
+  <div class="hs glow" id="radio" style="--x:495;--y:415;--w:288;--h:57"></div>
+  <div class="needle" id="needle"><i></i></div>
+
+  <div class="hs readout" style="--x:515;--y:442;--w:246;--h:28" aria-live="polite">
+    <div class="title" id="title">Press play to tune in</div>
+    <div class="artist" id="artist">Off air</div>
+  </div>
+
+  <div class="groove"><i></i></div>
+  <div class="knob" id="sknob"></div>
+  <input class="hs slider" id="seek" type="range" min="0" max="1000" value="0" aria-label="Song position" style="--x:497;--y:483;--w:285;--h:17">
+  <span class="hs time" id="tcur" style="--x:488;--y:500;--w:32;--h:9">0:00</span>
+  <span class="hs time right" id="tdur" style="--x:760;--y:500;--w:32;--h:9">--:--</span>
+
+  <button class="hs btn" id="prev" aria-label="Previous station" style="--x:564;--y:514;--w:33;--h:23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
+  <button class="hs btn" id="play" aria-label="Play" style="--x:607;--y:514;--w:65;--h:23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+  <button class="hs btn" id="next" aria-label="Next station" style="--x:683;--y:514;--w:33;--h:23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
+
+  <div class="knob" id="vknob"></div>
+  <input class="hs slider" id="vol" type="range" min="0" max="100" value="70" aria-label="Volume" style="--x:599;--y:572;--w:81;--h:30">
+</div>
+
+<div class="screen" id="screen"><div id="ytplayer"></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
